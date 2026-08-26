@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Skills Map</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-2: #1e293b;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --card: rgba(30, 41, 59, 0.85);
+    --card-border: rgba(148, 163, 184, 0.18);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    color: var(--text);
+    background: radial-gradient(1200px 800px at 15% 0%, #1e3a5f 0%, transparent 55%),
+                radial-gradient(1000px 700px at 100% 10%, #2b1e5f 0%, transparent 50%),
+                linear-gradient(160deg, var(--bg) 0%, #0b1220 100%);
+    padding: 40px 24px 64px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    margin-top: 10px;
+    color: var(--text-dim);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+  }
+
+  /* Root node */
+  .root {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .node {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 16px 26px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .node:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 50px rgba(56, 189, 248, 0.18);
+  }
+
+  .node h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Connector line */
+  .connector {
+    width: 2px;
+    height: 34px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    opacity: 0.5;
+  }
+
+  /* Level 1 grid */
+  .level-1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+
+  .level-1 .node h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .level-1 .node .tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .level-1 .node.hot { border-color: rgba(129, 140, 248, 0.5); }
+  .level-1 .node.hot h3 { color: var(--accent-2); }
+
+  /* Level 2 grid */
+  .level-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .level-2 .node {
+    padding: 14px 16px;
+    border-radius: 13px;
+  }
+
+  .level-2 .node h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .level-2 .node .sub {
+    margin-top: 6px;
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .level-2 .node:hover h4 { color: var(--accent-3); }
+
+  footer {
+    margin-top: 56px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--card-border);
+    padding-top: 24px;
+  }
+
+  footer .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--card-border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.6);
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 14px 40px; }
+    .node { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Engineering Skills Map</h1>
+      <p>Building and deploying AI applications</p>
+    </header>
+
+    <div class="root">
+      <div class="node"><h2>AI Engineering</h2></div>
+    </div>
+
+    <div class="connector"></div>
+
+    <section class="level-1">
+      <div class="node hot">
+        <h3>Building and deploying AI applications</h3>
+        <span class="tag">Core Focus</span>
+      </div>
+      <div class="node">
+        <h3>Software engineering fundamentals</h3>
+      </div>
+      <div class="node">
+        <h3>Using coding agents</h3>
+      </div>
+      <div class="node">
+        <h3>Shaping the build</h3>
+      </div>
+    </section>
+
+    <div class="connector"></div>
+
+    <section class="level-2">
+      <div class="node"><h4>LLM foundations</h4><div class="sub">Prompts, tokens, and model behavior</div></div>
+      <div class="node"><h4>Grounding models with data</h4><div class="sub">RAG and retrieval</div></div>
+      <div class="node"><h4>Building agentic systems</h4><div class="sub">Tools, planning, autonomy</div></div>
+      <div class="node"><h4>Evaluation-driven development</h4><div class="sub">Tests, evals, metrics</div></div>
+      <div class="node"><h4>Operating in production</h4><div class="sub">Monitoring, serving, scaling</div></div>
+      <div class="node"><h4>Machine learning foundations</h4><div class="sub">Training and tuning</div></div>
+    </section>
+
+    <footer>
+      <span class="pill"><span class="dot"></span> Skills roadmap for AI engineering practitioners</span>
+    </footer>
+  </div>
+</body>
+</html>
